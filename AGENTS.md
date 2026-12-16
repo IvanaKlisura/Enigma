@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Mozaik architecture
+
+- Keep quiz questions and scoring rules in `src/lib/quiz.ts` so the browser preview and server-side result calculation use the same source of truth.
+- Keep leaderboard loading and saving in `src/lib/leaderboard.functions.ts`; the public Lovable Cloud table stores results only, while rankings are always queried in score/time order.
+- Keep each game screen in its own component under `src/components/`; `src/routes/index.tsx` owns the active game state and screen transitions.
