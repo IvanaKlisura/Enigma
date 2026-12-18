@@ -12,6 +12,6 @@ export function MozaikLogo({ className }: { className?: string }) {
       <span className="font-display text-xl font-bold tracking-[0.18em] text-foreground">
         MOZAIK
       </span>
-    </div>
+    </span>
   );
 }

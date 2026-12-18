@@ -60,6 +60,7 @@ const emptyAnswers = () => quizQuestions.map(() => -2);
 const emptyTimes = () => quizQuestions.map(() => 0);
 
 function Index() {
+  const isHydrated = useHydrated();
   const { data: leaderboard } = useSuspenseQuery(leaderboardQueryOptions);
   const queryClient = useQueryClient();
   const saveResult = useServerFn(saveQuizResult);
@@ -181,7 +182,10 @@ function Index() {
   };
 
   return (
-    <div className="min-h-screen bg-background bg-quiz-grid text-foreground">
+    <div
+      className="min-h-screen bg-background bg-quiz-grid text-foreground"
+      data-hydrated={isHydrated ? "true" : "false"}
+    >
       <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-xl">
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
           <button type="button" onClick={goHome} aria-label="Mozaik — početna" className="rounded-xl">
