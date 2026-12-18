@@ -1,0 +1,5 @@
+ALTER TABLE public.quiz_results ADD COLUMN format_version integer NOT NULL DEFAULT 1, ADD COLUMN game_id uuid;
+CREATE UNIQUE INDEX quiz_results_game_id_idx ON public.quiz_results(game_id);
+CREATE INDEX quiz_results_format_ranking_idx ON public.quiz_results(format_version,score DESC,duration_seconds ASC,created_at,id);
+ALTER TABLE public.quiz_results DROP CONSTRAINT quiz_results_correct_answers_valid, DROP CONSTRAINT quiz_results_duration_valid, DROP CONSTRAINT quiz_results_score_valid;
+ALTER TABLE public.quiz_results ADD CONSTRAINT quiz_results_correct_answers_valid CHECK (correct_answers >= 0 AND correct_answers <= 10), ADD CONSTRAINT quiz_results_duration_valid CHECK (duration_seconds >= 0 AND duration_seconds <= 560), ADD CONSTRAINT quiz_results_score_valid CHECK (score >= 0 AND score <= 2540);

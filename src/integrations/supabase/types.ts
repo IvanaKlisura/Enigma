@@ -19,6 +19,8 @@ export type Database = {
           correct_answers: number
           created_at: string
           duration_seconds: number
+          format_version: number
+          game_id: string | null
           id: string
           player_name: string
           score: number
@@ -28,6 +30,8 @@ export type Database = {
           correct_answers: number
           created_at?: string
           duration_seconds: number
+          format_version?: number
+          game_id?: string | null
           id?: string
           player_name: string
           score: number
@@ -36,6 +40,8 @@ export type Database = {
           correct_answers?: number
           created_at?: string
           duration_seconds?: number
+          format_version?: number
+          game_id?: string | null
           id?: string
           player_name?: string
           score?: number

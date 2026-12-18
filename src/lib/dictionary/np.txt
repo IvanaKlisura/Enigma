@@ -1,0 +1,5 @@
+np
+npd
+npk
+npr
+npro
