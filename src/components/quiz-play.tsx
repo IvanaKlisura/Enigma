@@ -4,11 +4,12 @@ import {
   BASE_POINTS,
   calculateQuestionPoints,
   QUESTION_TIME_SECONDS,
-  quizQuestions,
+  type QuizQuestion,
 } from "@/lib/quiz";
 import { cn } from "@/lib/utils";
 
 interface QuizPlayProps {
+  questions: readonly QuizQuestion[];
   currentIndex: number;
   selectedAnswer: number | null;
   isLocked: boolean;
@@ -24,6 +25,7 @@ interface QuizPlayProps {
 const letters = ["A", "B", "C", "D"];
 
 export function QuizPlay({
+  questions: quizQuestions,
   currentIndex,
   selectedAnswer,
   isLocked,
@@ -192,7 +194,7 @@ export function QuizPlay({
                   autoFocus
                   className="group inline-flex items-center justify-center gap-2 rounded-2xl bg-primary px-6 py-3.5 font-semibold text-primary-foreground shadow-glow transition-transform hover:-translate-y-0.5 focus-visible:ring-3 focus-visible:ring-ring"
                 >
-                  {isLastQuestion ? "Vidi rezultat" : "Sledeće pitanje"}
+                  {isLastQuestion ? "Sledeća runda" : "Sledeće pitanje"}
                   <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                 </button>
               </div>

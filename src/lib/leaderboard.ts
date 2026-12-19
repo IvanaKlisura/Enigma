@@ -11,11 +11,7 @@ export interface LeaderboardEntry {
   createdAt: string;
 }
 
-export interface SaveQuizResultInput {
-  playerName: string;
-  answers: number[];
-  timeRemaining: number[];
-}
+export type SaveQuizResultInput = import("./quiz").GameSubmission;
 
 export const leaderboardQueryOptions = queryOptions({
   queryKey: ["leaderboard"],

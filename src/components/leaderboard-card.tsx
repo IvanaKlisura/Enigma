@@ -29,7 +29,7 @@ export function LeaderboardCard({ entries, highlightId = "" }: LeaderboardCardPr
             Najbolji rezultati
           </p>
           <h2 id="leaderboard-title" className="font-display text-xl font-bold">
-            Top 5 učenika
+            Top 5 učesnika
           </h2>
         </div>
         <span className="grid size-11 place-items-center rounded-2xl bg-accent/15 text-accent">
@@ -68,7 +68,7 @@ export function LeaderboardCard({ entries, highlightId = "" }: LeaderboardCardPr
                     {isHighlighted && <span className="ml-2 text-xs text-accent">Ti</span>}
                   </p>
                   <p className="mt-0.5 text-xs text-muted-foreground">
-                    {entry.correctAnswers}/8 tačnih · {entry.durationSeconds} sek
+                    {entry.correctAnswers}/10 tačnih · {entry.durationSeconds} sek
                   </p>
                 </div>
                 <div className="text-right">
