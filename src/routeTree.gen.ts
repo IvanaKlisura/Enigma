@@ -10,33 +10,63 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as NajboljiRouteImport } from './routes/najbolji'
+import { Route as PravilaRouteImport } from './routes/pravila'
+import { Route as TituleRouteImport } from './routes/titule'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NajboljiRoute = NajboljiRouteImport.update({
+  id: '/najbolji',
+  path: '/najbolji',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PravilaRoute = PravilaRouteImport.update({
+  id: '/pravila',
+  path: '/pravila',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TituleRoute = TituleRouteImport.update({
+  id: '/titule',
+  path: '/titule',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/najbolji': typeof NajboljiRoute
+  '/pravila': typeof PravilaRoute
+  '/titule': typeof TituleRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/najbolji': typeof NajboljiRoute
+  '/pravila': typeof PravilaRoute
+  '/titule': typeof TituleRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/najbolji': typeof NajboljiRoute
+  '/pravila': typeof PravilaRoute
+  '/titule': typeof TituleRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/najbolji' | '/pravila' | '/titule'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/najbolji' | '/pravila' | '/titule'
+  id: '__root__' | '/' | '/najbolji' | '/pravila' | '/titule'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  NajboljiRoute: typeof NajboljiRoute
+  PravilaRoute: typeof PravilaRoute
+  TituleRoute: typeof TituleRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +78,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/najbolji': {
+      id: '/najbolji'
+      path: '/najbolji'
+      fullPath: '/najbolji'
+      preLoaderRoute: typeof NajboljiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pravila': {
+      id: '/pravila'
+      path: '/pravila'
+      fullPath: '/pravila'
+      preLoaderRoute: typeof PravilaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/titule': {
+      id: '/titule'
+      path: '/titule'
+      fullPath: '/titule'
+      preLoaderRoute: typeof TituleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  NajboljiRoute: NajboljiRoute,
+  PravilaRoute: PravilaRoute,
+  TituleRoute: TituleRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

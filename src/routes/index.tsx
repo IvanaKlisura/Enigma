@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient, useQueryErrorResetBoundary, useSuspenseQuery } from "@tanstack/react-query";
-import { createFileRoute, useHydrated, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
+import { createFileRoute, Link, useHydrated, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useRef, useState } from "react";
 import { MozaikLogo } from "@/components/mozaik-logo";
@@ -38,8 +38,8 @@ function Index(){
  function nextQuestion(){if(!locked)return;if(questionIndex===9){finish({});return;}setQuestionIndex(questionIndex+1);setLocked(false);beginTimer(20);}
  function nextRound(){if(!submission)return;if(round===4){setScreen('results');mutation.mutate({data:submission});}else {const next=round+1;setRound(next);completed.current=false;setLocked(false);beginTimer(limits[next]??60);setScreen('game');}window.scrollTo(0,0);}
  return <div className="min-h-screen bg-background bg-quiz-grid text-foreground" data-hydrated={hydrated?'true':'false'}>
- <header className="border-b border-border/60 bg-background/80"><div className="mx-auto flex min-h-20 max-w-7xl items-center justify-between gap-3 px-5 sm:px-8"><button type="button" aria-label="Enigma — početna" onClick={quit}><MozaikLogo/></button>{screen==='home'?<nav aria-label="Glavna navigacija" className="flex gap-3 text-xs text-muted-foreground sm:text-sm">{[['pravila','Pravila'],['rang-lista','Najbolji'],['titule','Titule']].map(([id,label])=><button type="button" key={id} onClick={()=>document.getElementById(id??'')?.scrollIntoView({behavior:'smooth'})}>{label}</button>)}</nav>:<span className="max-w-40 truncate rounded-full border border-border bg-secondary px-3 py-2 text-xs">{name}</span>}</div></header>
- {screen==='home'&&<QuizHome playerName={name} nameError={nameError} entries={entries} onPlayerNameChange={n=>{setName(n);setNameError('');}} onStart={start}/>}
+ <header className="border-b border-border/60 bg-background/80"><div className="mx-auto flex min-h-20 max-w-7xl items-center justify-between gap-3 px-5 sm:px-8"><button type="button" aria-label="Enigma — početna" onClick={quit}><MozaikLogo/></button>{screen==='home'?<nav aria-label="Glavna navigacija" className="flex gap-3 text-xs text-muted-foreground sm:text-sm">{[{to:'/pravila' as const,label:'Pravila'},{to:'/najbolji' as const,label:'Najbolji'},{to:'/titule' as const,label:'Titule'}].map(({to,label})=><Link key={to} to={to}>{label}</Link>)}</nav>:<span className="max-w-40 truncate rounded-full border border-border bg-secondary px-3 py-2 text-xs">{name}</span>}</div></header>
+ {screen==='home'&&<QuizHome playerName={name} nameError={nameError} onPlayerNameChange={n=>{setName(n);setNameError('');}} onStart={start}/>}
  {screen==='game'&&game&&submission&&round!==2&&<RoundShell round={round+1} timeLeft={timeLeft} score={result?.score??0} onQuit={quit}>
  {round===0&&<RoundLetters letters={game.letters} timeLeft={timeLeft} onDone={(word,valid)=>finish({word},valid)}/>}
  {round===1&&<RoundNumbers numbers={game.numbers} target={game.target} timeLeft={timeLeft} onDone={expression=>finish({expression})}/>}
